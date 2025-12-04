@@ -13,16 +13,21 @@ function App() {
 
   const drafts = allDraftInfo.data.sort((a,b) => b.draftNumber - a.draftNumber);
 
-  const [draftDisplayStatus, setDraftDisplayStatus] = useState(new Array<boolean>(drafts.length).fill(false));
+  let initialDraftDisplayStatus: {[number: number]: boolean} = {};
+  drafts.forEach(draft => initialDraftDisplayStatus[draft.draftNumber] = false);
+  const [draftDisplayStatus, setDraftDisplayStatus] = useState(initialDraftDisplayStatus);
 
   const handleDraftClick = (idx: number) => {
-    const newDraftDisplayStatus = draftDisplayStatus.map((status, status_idx) => (idx === status_idx) ? !status : status );
+    const newDraftDisplayStatus = {
+      ...draftDisplayStatus,
+      [idx]: !draftDisplayStatus[idx]
+    }
     setDraftDisplayStatus(newDraftDisplayStatus);
   }
 
   return (<div className="App d-flex flex-column">
       <Suspense>
-        {drafts.map((info, idx) => <Draft key={info.draftNumber} info={info} isOpen={draftDisplayStatus[idx]} onClick={() => handleDraftClick(idx)} />)}
+        {drafts.map((info) => <Draft key={info.draftNumber} info={info} isOpen={draftDisplayStatus[info.draftNumber]} onClick={() => handleDraftClick(info.draftNumber)} />)}
       </Suspense>
     </div>
   );
