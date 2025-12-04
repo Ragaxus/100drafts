@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import DraftSummaryProps from '../../shared/DraftSummaryProps';
+import DraftInfo from '../../shared/DraftInfo';
 
 @Injectable()
 export class AppService {
-  getDraftSummaries(): DraftSummaryProps[] {
+  getDraftInfo(): DraftInfo[] {
     return [
       {
         draftNumber: 1,
@@ -11,6 +11,8 @@ export class AppService {
         cubeUrl: 'https://cubecobra.com/cube/list/8ofnature',
         date: new Date('11/22/2025'),
         record: '1-2',
+        decklistImagePath: '/logo192.png',
+        notes: 'asdf',
       },
       {
         draftNumber: 2,
@@ -18,6 +20,8 @@ export class AppService {
         cubeUrl: 'https://cubecobra.com/cube/list/augurofbolas',
         date: new Date('11/23/2025'),
         record: '1-2',
+        decklistImagePath: '/logo192.png',
+        notes: 'asdf',
       },
       {
         draftNumber: 3,
@@ -26,6 +30,8 @@ export class AppService {
           'https://cubecobra.com/cube/list/artifact-super-happy-fun-time',
         date: new Date('11/24/2025'),
         record: '2-1',
+        decklistImagePath: '/logo192.png',
+        notes: 'asdf',
       },
     ];
   }

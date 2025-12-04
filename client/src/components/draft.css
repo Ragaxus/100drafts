@@ -1,0 +1,53 @@
+.summary {
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+}
+
+.summary .number {
+	display: flex;
+	flex-direction: row;
+}
+
+.summary .number::after {
+	content: ".";
+}
+
+.summary .record {
+	display: flex;
+	flex-direction: row;
+}
+
+.summary .record:before {
+	content: "(";
+}
+
+.summary .record:after {
+	content: ")";
+}
+
+.detail {
+	display: flex;
+	flex-direction: row;
+}
+
+.detail img {
+	height: 300px;
+	width: auto;
+}
+
+.detail .notes {
+	margin-top: auto;
+	margin-bottom: auto;
+	margin-left: 10px;
+}
+
+.toggleTriangle {
+	transform: rotate(90deg);
+	transition: transform .25s linear; 
+}
+
+.toggleTriangle.isOpen {
+	transform: rotate(180deg);
+	transition-delay: 0ms;
+}
